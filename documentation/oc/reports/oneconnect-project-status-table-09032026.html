@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneConnect Platform — Project Status Table · 09 Mar 2026</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      padding: 40px;
+    }
+
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.10);
+      padding: 40px 48px 48px;
+    }
+
+    /* ── Header ── */
+    .header {
+      margin-bottom: 28px;
+    }
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .header .meta {
+      font-size: 12px;
+      color: #666;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 4px;
+    }
+    .header .meta span strong {
+      color: #444;
+    }
+
+    /* ── Table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #d0d0d0;
+    }
+
+    thead tr th {
+      background: #1a1a2e;
+      color: #fff;
+      font-weight: 600;
+      font-size: 12.5px;
+      text-align: center;
+      padding: 11px 14px;
+      letter-spacing: 0.03em;
+      border: 1px solid #2e2e4e;
+    }
+    thead tr th:first-child {
+      text-align: left;
+    }
+    thead tr th:nth-child(2) {
+      text-align: left;
+    }
+
+    tbody tr td {
+      padding: 9px 14px;
+      border: 1px solid #e0e0e0;
+      vertical-align: middle;
+      font-size: 12.5px;
+    }
+
+    /* Module label cell */
+    .td-module {
+      font-weight: 700;
+      font-size: 12.5px;
+      vertical-align: top;
+      padding-top: 11px;
+      color: #111;
+      white-space: nowrap;
+      background: #fafafa;
+    }
+
+    /* Sub-module label */
+    .td-submodule {
+      color: #222;
+    }
+    .tag-t {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 5px;
+      vertical-align: middle;
+      background: #e8f0fe;
+      color: #1a56db;
+      letter-spacing: 0.03em;
+    }
+    .tag-nt {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 5px;
+      vertical-align: middle;
+      background: #fef3e2;
+      color: #b45309;
+      letter-spacing: 0.03em;
+    }
+
+    /* Date cells */
+    .td-date {
+      text-align: center;
+      white-space: nowrap;
+      color: #444;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Percentage cell */
+    .td-pct {
+      text-align: center;
+      font-weight: 600;
+      white-space: nowrap;
+      min-width: 110px;
+    }
+
+    /* Progress bar */
+    .pct-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .pct-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: #ececec;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .pct-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+    .pct-label {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 34px;
+      text-align: right;
+      color: #333;
+    }
+
+    /* Row color bands */
+    .row-m1        { background: #ffffff; }
+    .row-m1-alt    { background: #f7f9ff; }
+    .row-m2        { background: #ffffff; }
+    .row-m2-alt    { background: #fffaf5; }
+    .row-m3        { background: #ffffff; }
+    .row-m3-alt    { background: #f5fff8; }
+
+    /* Module section divider */
+    .module-divider td {
+      background: #f0f0f0 !important;
+      border-top: 2px solid #bbb !important;
+    }
+
+    /* Status badge */
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+    .badge-live    { background: #dcfce7; color: #166534; }
+    .badge-active  { background: #dbeafe; color: #1e40af; }
+    .badge-pending { background: #fef9c3; color: #854d0e; }
+    .badge-backlog { background: #f1f5f9; color: #64748b; }
+    .badge-early   { background: #ffe4e6; color: #9f1239; }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: #999;
+      border-top: 1px solid #e8e8e8;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Legend */
+    .legend {
+      margin-top: 22px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #555;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* ── Section Divider ── */
+    .section-block {
+      margin-top: 36px;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 3px 3px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title.help {
+      background: #1a1a2e;
+      color: #fff;
+      border-bottom: 2px solid #e53e3e;
+    }
+    .section-title.achievement {
+      background: #1a1a2e;
+      color: #fff;
+      border-bottom: 2px solid #16a34a;
+    }
+    .section-title .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red   { background: #e53e3e; }
+    .dot-green { background: #16a34a; }
+
+    /* ── Help Needed Table ── */
+    .help-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #d0d0d0;
+      border-top: none;
+    }
+    .help-table thead tr th {
+      background: #f7f7f7;
+      color: #333;
+      font-weight: 600;
+      font-size: 11.5px;
+      text-align: left;
+      padding: 8px 14px;
+      letter-spacing: 0.02em;
+      border: 1px solid #ddd;
+    }
+    .help-table tbody tr td {
+      padding: 8px 14px;
+      border: 1px solid #e8e8e8;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    .help-table tbody tr:nth-child(even) td {
+      background: #fafafa;
+    }
+    .help-table tbody tr:hover td {
+      background: #fff8f0;
+    }
+    .priority-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+    .priority-high   { background: #fee2e2; color: #991b1b; }
+    .priority-medium { background: #fef9c3; color: #854d0e; }
+    .priority-low    { background: #f0fdf4; color: #166534; }
+    .help-id {
+      font-weight: 700;
+      color: #888;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .help-pic {
+      color: #2563eb;
+      font-weight: 600;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .help-note {
+      color: #555;
+      font-size: 11.5px;
+    }
+
+    /* ── Achievement Grid ── */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid #d0d0d0;
+      border-top: none;
+    }
+    .ach-card {
+      padding: 14px 16px;
+      border-right: 1px solid #e0e0e0;
+      border-bottom: 1px solid #e0e0e0;
+      background: #fff;
+    }
+    .ach-card:nth-child(3n) {
+      border-right: none;
+    }
+    .ach-card:hover {
+      background: #f9fff9;
+    }
+    .ach-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .ach-checkmark {
+      width: 18px;
+      height: 18px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ach-checkmark svg {
+      width: 10px;
+      height: 10px;
+    }
+    .ach-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.4;
+    }
+    .ach-meta {
+      font-size: 11px;
+      color: #888;
+      margin-top: 3px;
+      padding-left: 26px;
+    }
+    .ach-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .ach-tag-m1 { background: #eff6ff; color: #1d4ed8; }
+    .ach-tag-m2 { background: #fff7ed; color: #c2410c; }
+    .ach-tag-doc { background: #f0fdf4; color: #15803d; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>OneConnect Platform — Project Status</h1>
+    <div class="meta">
+      <span><strong>Date:</strong> 09 March 2026</span>
+      <span><strong>PIC Backend:</strong> Aditira Jamhuri</span>
+      <span><strong>PIC Frontend:</strong> Arinal Haq</span>
+      <span><strong>PIC Business:</strong> Nafis Faisal</span>
+      <span><strong>PIC Operasional:</strong> Singgih Octafianto</span>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">Modul</th>
+        <th style="width:34%">Sub-Modul</th>
+        <th style="width:13%">Start Date</th>
+        <th style="width:13%">Due Date</th>
+        <th style="width:22%">Percentage %</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- ══════════════════════════════════════
+           MODULE 1 — SEAMLESS PAYMENT
+      ══════════════════════════════════════ -->
+
+      <!-- Phase 1 QRIS T -->
+      <tr class="row-m1">
+        <td class="td-module" rowspan="6">1. Seamless Payment</td>
+        <td class="td-submodule">
+          Phase 1 — QRIS
+          <span class="tag-t">T</span>
+          <span class="badge badge-live">Live</span>
+        </td>
+        <td class="td-date">15 Jan 2026</td>
+        <td class="td-date">09 Mar 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:95%;background:#16a34a;"></div></div>
+            <span class="pct-label">95%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Phase 1 QRIS NT -->
+      <tr class="row-m1-alt">
+        <td class="td-submodule">
+          Phase 1 — QRIS
+          <span class="tag-nt">NT</span>
+        </td>
+        <td class="td-date">01 Feb 2026</td>
+        <td class="td-date">01 Apr 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:70%;background:#ca8a04;"></div></div>
+            <span class="pct-label">70%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Phase 2 E-Wallet T -->
+      <tr class="row-m1">
+        <td class="td-submodule">
+          Phase 2 — E-Wallet
+          <span class="tag-t">T</span>
+          <span class="badge badge-active">In Progress</span>
+        </td>
+        <td class="td-date">09 Mar 2026</td>
+        <td class="td-date">06 Apr 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:25%;background:#2563eb;"></div></div>
+            <span class="pct-label">25%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Phase 2 E-Wallet NT -->
+      <tr class="row-m1-alt">
+        <td class="td-submodule">
+          Phase 2 — E-Wallet
+          <span class="tag-nt">NT</span>
+        </td>
+        <td class="td-date">01 Feb 2026</td>
+        <td class="td-date">01 May 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:50%;background:#ca8a04;"></div></div>
+            <span class="pct-label">50%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Phase 3 Auto-Purchase T -->
+      <tr class="row-m1">
+        <td class="td-submodule">
+          Phase 3 — Auto-Purchase &amp; Renewal
+          <span class="tag-t">T</span>
+          <span class="badge badge-backlog">Backlog</span>
+        </td>
+        <td class="td-date">01 Sep 2026</td>
+        <td class="td-date">01 Nov 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:0%;background:#94a3b8;"></div></div>
+            <span class="pct-label">0%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Phase 3 Auto-Purchase NT -->
+      <tr class="row-m1-alt">
+        <td class="td-submodule">
+          Phase 3 — Auto-Purchase &amp; Renewal
+          <span class="tag-nt">NT</span>
+        </td>
+        <td class="td-date">01 Jul 2026</td>
+        <td class="td-date">01 Sep 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:0%;background:#94a3b8;"></div></div>
+            <span class="pct-label">0%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- ══════════════════════════════════════
+           MODULE 2 — DDC
+      ══════════════════════════════════════ -->
+
+      <!-- 2a SMS Banking OTP T -->
+      <tr class="module-divider">
+        <td class="td-module" rowspan="6">2. DDC</td>
+        <td class="td-submodule">
+          2a. SMS Banking OTP
+          <span class="tag-t">T</span>
+          <span class="badge badge-active">Partial</span>
+        </td>
+        <td class="td-date">15 Jan 2026</td>
+        <td class="td-date">01 Sep 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:40%;background:#2563eb;"></div></div>
+            <span class="pct-label">40%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 2a SMS Banking OTP NT -->
+      <tr class="row-m2-alt">
+        <td class="td-submodule">
+          2a. SMS Banking OTP
+          <span class="tag-nt">NT</span>
+        </td>
+        <td class="td-date">01 Feb 2026</td>
+        <td class="td-date">15 Apr 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:65%;background:#ca8a04;"></div></div>
+            <span class="pct-label">65%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 2b VAS T -->
+      <tr class="row-m2">
+        <td class="td-submodule">
+          2b. VAS
+          <span class="tag-t">T</span>
+          <span class="badge badge-early">Early Stage</span>
+        </td>
+        <td class="td-date">01 Aug 2026</td>
+        <td class="td-date">01 Oct 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:0%;background:#94a3b8;"></div></div>
+            <span class="pct-label">0%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 2b VAS NT -->
+      <tr class="row-m2-alt">
+        <td class="td-submodule">
+          2b. VAS
+          <span class="tag-nt">NT</span>
+        </td>
+        <td class="td-date">09 Mar 2026</td>
+        <td class="td-date">01 Aug 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:20%;background:#dc2626;"></div></div>
+            <span class="pct-label">20%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 2c Loan B2C T -->
+      <tr class="row-m2">
+        <td class="td-submodule">
+          2c. Loan B2C
+          <span class="tag-t">T</span>
+          <span class="badge badge-backlog">Backlog</span>
+        </td>
+        <td class="td-date">01 Nov 2026</td>
+        <td class="td-date">01 Feb 2027</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:0%;background:#94a3b8;"></div></div>
+            <span class="pct-label">0%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 2c Loan B2C NT -->
+      <tr class="row-m2-alt">
+        <td class="td-submodule">
+          2c. Loan B2C
+          <span class="tag-nt">NT</span>
+        </td>
+        <td class="td-date">01 Sep 2026</td>
+        <td class="td-date">01 Nov 2026</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:5%;background:#94a3b8;"></div></div>
+            <span class="pct-label">5%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- ══════════════════════════════════════
+           MODULE 3 — LOAN B2B
+      ══════════════════════════════════════ -->
+
+      <!-- Loan B2B T -->
+      <tr class="module-divider">
+        <td class="td-module" rowspan="2">3. Loan B2B</td>
+        <td class="td-submodule">
+          Loan B2B
+          <span class="tag-t">T</span>
+          <span class="badge badge-backlog">Backlog</span>
+        </td>
+        <td class="td-date">01 Mar 2027</td>
+        <td class="td-date">01 Jun 2027</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:0%;background:#94a3b8;"></div></div>
+            <span class="pct-label">0%</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Loan B2B NT -->
+      <tr class="row-m3-alt">
+        <td class="td-submodule">
+          Loan B2B
+          <span class="tag-nt">NT</span>
+        </td>
+        <td class="td-date">01 Oct 2026</td>
+        <td class="td-date">01 Mar 2027</td>
+        <td class="td-pct">
+          <div class="pct-wrap">
+            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:5%;background:#94a3b8;"></div></div>
+            <span class="pct-label">5%</span>
+          </div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <!-- Legend -->
+  <div class="legend">
+    <span style="font-weight:600;color:#444;">Legend:</span>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#e8f0fe;border:1px solid #1a56db;"></div>
+      <span><strong style="color:#1a56db;">T</strong> = Technical</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#fef3e2;border:1px solid #b45309;"></div>
+      <span><strong style="color:#b45309;">NT</strong> = Non-Technical (Bisnis / Regulasi)</span>
+    </div>
+    <div class="legend-item"><span class="badge badge-live">Live</span> Production active</div>
+    <div class="legend-item"><span class="badge badge-active">In Progress / Partial</span> Sedang berjalan</div>
+    <div class="legend-item"><span class="badge badge-early">Early Stage</span> Masih tahap awal</div>
+    <div class="legend-item"><span class="badge badge-backlog">Backlog</span> Belum dimulai</div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HELP NEEDED
+  ══════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-title help">
+      <span class="dot dot-red"></span>
+      Help Needed &amp; Action Items
+    </div>
+    <table class="help-table">
+      <thead>
+        <tr>
+          <th style="width:5%">#</th>
+          <th style="width:38%">Item</th>
+          <th style="width:15%">PIC</th>
+          <th style="width:10%">Priority</th>
+          <th style="width:32%">Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="help-id">A-1</td>
+          <td>Buat ASPI Account</td>
+          <td class="help-pic">Joel</td>
+          <td><span class="priority-badge priority-high">High</span></td>
+          <td class="help-note">Prerequisite wajib sebelum Duwit bisa masuk production</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-2</td>
+          <td>Share Duwit credentials ke Dev — integrasi staging</td>
+          <td class="help-pic">Joel / Aditira</td>
+          <td><span class="priority-badge priority-high">High</span></td>
+          <td class="help-note">Credentials sudah diterima Joel via japri, perlu diserahkan ke tim dev</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-3</td>
+          <td>Cyrusku — IP Whitelist staging &amp; production</td>
+          <td class="help-pic">Aditira / MCash</td>
+          <td><span class="priority-badge priority-high">High</span></td>
+          <td class="help-note">IP staging (180.252.156.194) belum di-whitelist Cyrusku — activation gagal</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-4</td>
+          <td>Cyrusku — follow up product codes Data (Flash &amp; Bulk)</td>
+          <td class="help-pic">Aditira / Ananda Raja</td>
+          <td><span class="priority-badge priority-medium">Medium</span></td>
+          <td class="help-note">Product codes pulsa sudah confirmed, data belum. Follow up ke Ananda Raja</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-5</td>
+          <td>Follow up approval Business Req Low Balance</td>
+          <td class="help-pic">Nafis</td>
+          <td><span class="priority-badge priority-medium">Medium</span></td>
+          <td class="help-note">Pending approval Radius P. Siagian — sudah lama tidak ada update</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-6</td>
+          <td>PKS Intermediary Partner — Vinet / Kisel</td>
+          <td class="help-pic">Singgih / Jenal</td>
+          <td><span class="priority-badge priority-medium">Medium</span></td>
+          <td class="help-note">Target selesai post-lebaran, untuk piloting LBN pulsa via partner</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-7</td>
+          <td>ND 013 Supplement — tambah scope VAS / CP</td>
+          <td class="help-pic">Nafis</td>
+          <td><span class="priority-badge priority-medium">Medium</span></td>
+          <td class="help-note">ND 013 yang ada hanya cover SMS OTP. VAS tidak bisa lanjut tanpa supplement ini</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-8</td>
+          <td>Klarifikasi ADOL Business Model — Finnet / Horeka</td>
+          <td class="help-pic">Singgih / Nafis</td>
+          <td><span class="priority-badge priority-low">Low</span></td>
+          <td class="help-note">Pertanyaan Mas Renzy soal model ADOL belum ada jawaban dari Telkomsel</td>
+        </tr>
+        <tr>
+          <td class="help-id">A-9</td>
+          <td>PKS BCTech × Telkomsel — level IT / Produk</td>
+          <td class="help-pic">Singgih / Heriawan</td>
+          <td><span class="priority-badge priority-low">Low</span></td>
+          <td class="help-note">Prerequisite untuk full DDC SMS OTP integration di long-term roadmap</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ACHIEVEMENTS
+  ══════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-title achievement">
+      <span class="dot dot-green"></span>
+      Key Achievements — as of 09 March 2026
+    </div>
+    <div class="achievement-grid">
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">Platform OneConnect Live di Production</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m1">M1</span> Feb 2026 — End-to-end flow berjalan stabil</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">LBN Pulsa Feature — Simpati &amp; BY.U Live</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m1">M1</span> 6 Mar 2026 — Revenue Recovery approach aktif</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">MoU OneConnect × Telkomsel Ditandatangani</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-doc">DOC</span> Feb 2026 — Fondasi legal kerjasama resmi</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">PKS BDT × Duwit Signed — QRIS Issuer Ready</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-doc">DOC</span> Feb 2026 — Webhook configured, sandbox ready</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">MoM Fee Structure — MDR 0.7% Disepakati</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-doc">DOC</span> 10 Feb 2026 — OneConnect × MCash, tiered fee</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">ND 013 — Legal Opinion &amp; Regulatory Signed</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m2">M2</span> 4 Mar 2026 — 8 halaman, cover SMS OTP DDC</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">Revenue Recovery Initiative 1.0 Disubmit</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m2">M2</span> 5 Mar 2026 — Telkomsel agree, LBN pulsa SMS banking</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">Activation Portal Pulsa — Data Flash Live</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m1">M1</span> Feb 2026 — Stabil, stale poller aktif</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">JWT Auth + Admin Management Live</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m1">M1</span> Mar 2026 — Login, register, Google OAuth, CRUD roles</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">Analytics Dashboard &amp; Transaction Ranking</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m1">M1</span> Mar 2026 — Real-time metrics, live di production</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">Frontend Purchase Flow — Data &amp; Pulsa Complete</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m1">M1</span> 6 Mar 2026 — LBN entry point, QRIS payment, SSE status</div>
+      </div>
+
+      <div class="ach-card">
+        <div class="ach-card-header">
+          <div class="ach-checkmark">
+            <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ach-title">Cyrusku Credentials Diterima — Staging Setup</div>
+        </div>
+        <div class="ach-meta"><span class="ach-tag ach-tag-m1">M1 P2</span> 4 Mar 2026 — Pulsa S5 &amp; S10 product codes confirmed</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>OneConnect Platform · Braincode Technology · Confidential</span>
+    <span>Generated: 09 March 2026 · Ref: oneconnect-project-status-technical-09032026.md</span>
+  </div>
+
+</div>
+</body>
+</html>

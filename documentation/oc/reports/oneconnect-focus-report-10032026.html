@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneConnect — Execution Focus Report · 10 Mar 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      background: #f0f2f5;
+      color: #1a1a1a;
+      padding: 40px;
+    }
+
+    .page-wrapper {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      background: #1a1a2e;
+      border-radius: 6px 6px 0 0;
+      padding: 28px 36px 24px;
+      color: #fff;
+    }
+    .page-header .report-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7c8db5;
+      margin-bottom: 8px;
+    }
+    .page-header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .page-header .subtitle {
+      font-size: 13px;
+      color: #9dafd4;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .page-header .meta-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid #2e3a5a;
+    }
+    .page-header .meta-item {
+      font-size: 11.5px;
+      color: #9dafd4;
+    }
+    .page-header .meta-item strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ── Executive Summary bar ── */
+    .exec-summary {
+      background: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      border-radius: 0;
+      padding: 14px 24px;
+      font-size: 13px;
+      color: #2d3a6b;
+      line-height: 1.7;
+    }
+    .exec-summary strong {
+      color: #1e1b6e;
+    }
+
+    /* ── Main Content ── */
+    .content-body {
+      background: #fff;
+      border-radius: 0 0 6px 6px;
+      padding: 32px 36px 40px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 40px;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .section-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+    .icon-blue   { background: #dbeafe; }
+    .icon-purple { background: #ede9fe; }
+    .icon-red    { background: #fee2e2; }
+    .section-header-text h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.3;
+    }
+    .section-tagline {
+      font-size: 12px;
+      font-style: italic;
+      color: #4b5563;
+      margin-top: 4px;
+      padding-left: 10px;
+      border-left: 3px solid #e5e7eb;
+      line-height: 1.5;
+    }
+    .section-tagline strong {
+      font-style: normal;
+      color: #1e40af;
+    }
+    .section-header-text p {
+      font-size: 11.5px;
+      color: #9ca3af;
+      margin-top: 5px;
+    }
+
+    /* ── Status Chips ── */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .chip-live    { background: #dcfce7; color: #15803d; }
+    .chip-live .chip-dot { background: #16a34a; }
+    .chip-active  { background: #dbeafe; color: #1e40af; }
+    .chip-active .chip-dot { background: #2563eb; animation: pulse 1.4s infinite; }
+    .chip-blocked { background: #fee2e2; color: #991b1b; }
+    .chip-blocked .chip-dot { background: #dc2626; }
+    .chip-pending { background: #fef9c3; color: #854d0e; }
+    .chip-pending .chip-dot { background: #ca8a04; }
+    .chip-done    { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.4; }
+    }
+
+    /* ── Two-column layout ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    /* ── Info Card ── */
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 16px 18px;
+      background: #fff;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    /* ── Flow Diagram ── */
+    .flow-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      flex: 1;
+      min-width: 100px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      position: relative;
+      text-align: center;
+    }
+    .flow-step.done-step {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .flow-step.active-step {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .flow-step.blocked-step {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      color: #94a3b8;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .flow-step-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 5px;
+    }
+    .flow-step-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .flow-step-sub {
+      font-size: 10.5px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    .flow-step-status {
+      margin-top: 8px;
+    }
+
+    /* ── Milestone List ── */
+    .milestone-list {
+      list-style: none;
+      margin: 0;
+    }
+    .milestone-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 12.5px;
+    }
+    .milestone-list li:last-child {
+      border-bottom: none;
+    }
+    .ms-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .ms-done    { background: #dcfce7; }
+    .ms-active  { background: #dbeafe; }
+    .ms-pending { background: #fef9c3; }
+    .ms-blocked { background: #fee2e2; }
+    .ms-icon svg { width: 11px; height: 11px; }
+    .ms-label { flex: 1; color: #374151; line-height: 1.4; }
+    .ms-label strong { color: #111; font-weight: 600; }
+    .ms-date { font-size: 11px; color: #9ca3af; white-space: nowrap; margin-top: 2px; }
+
+    /* ── Blocker Card ── */
+    .blocker-card {
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #ef4444;
+      border-radius: 4px;
+      padding: 12px 16px;
+      background: #fff5f5;
+      margin-bottom: 10px;
+    }
+    .blocker-card:last-child { margin-bottom: 0; }
+    .blocker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .blocker-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #7f1d1d;
+    }
+    .blocker-pic {
+      font-size: 11px;
+      font-weight: 600;
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+    .blocker-desc {
+      font-size: 12px;
+      color: #6b2626;
+      line-height: 1.5;
+    }
+
+    /* ── Action Table ── */
+    .action-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .action-table thead th {
+      background: #f9fafb;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6b7280;
+      padding: 8px 14px;
+      text-align: left;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    .action-table tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+    .action-table tbody tr:last-child td { border-bottom: none; }
+    .action-table tbody tr:hover td { background: #f9fafb; }
+    .action-id {
+      font-weight: 700;
+      color: #9ca3af;
+      font-size: 11px;
+    }
+    .action-pic {
+      font-weight: 600;
+      color: #2563eb;
+      font-size: 12px;
+    }
+    .prio-high   { background: #fee2e2; color: #991b1b; }
+    .prio-medium { background: #fef9c3; color: #854d0e; }
+    .prio-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.03em;
+    }
+    .action-note { color: #555; font-size: 12px; }
+
+    /* ── Phase comparison box ── */
+    .phase-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .phase-box-header {
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .phase-box-header.blue  { background: #eff6ff; color: #1e40af; border-bottom: 1px solid #bfdbfe; }
+    .phase-box-header.green { background: #f0fdf4; color: #15803d; border-bottom: 1px solid #bbf7d0; }
+    .phase-box-body {
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.7;
+    }
+    .phase-box-body ul {
+      padding-left: 16px;
+      margin: 6px 0;
+    }
+    .phase-box-body li { margin-bottom: 3px; }
+
+    /* ── Platform Overview ── */
+    .platform-overview {
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      padding: 20px 36px;
+    }
+    .platform-overview-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .module-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .module-card.focus-card {
+      border-color: #bfdbfe;
+      box-shadow: 0 0 0 1px #93c5fd;
+    }
+    .module-card-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .module-card.focus-card .module-card-header {
+      background: #eff6ff;
+    }
+    .module-card:not(.focus-card) .module-card-header {
+      background: #f9fafb;
+    }
+    .module-card-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .module-card:not(.focus-card) .module-card-title {
+      color: #6b7280;
+    }
+    .module-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-right: 4px;
+    }
+    .focus-card .module-num { color: #3b82f6; }
+    .module-focus-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .module-backlog-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .module-sub-list {
+      list-style: none;
+      padding: 8px 0;
+      margin: 0;
+    }
+    .module-sub-list li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .module-sub-list li:last-child { border-bottom: none; }
+    .sub-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .sub-live      { background: #16a34a; }
+    .sub-focus     { background: #2563eb; }
+    .sub-backlog   { background: #d1d5db; }
+    .sub-label {
+      flex: 1;
+      color: #374151;
+      line-height: 1.3;
+    }
+    .sub-label.dim { color: #9ca3af; }
+    .sub-status {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+    .sub-status.live   { color: #16a34a; }
+    .sub-status.focus  { color: #2563eb; }
+    .this-report-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #fef9c3;
+      color: #92400e;
+      white-space: nowrap;
+    }
+
+    /* ── Progress bar ── */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+    }
+    .progress-label {
+      font-size: 11.5px;
+      color: #555;
+      min-width: 100px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+    .progress-pct {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 36px;
+      text-align: right;
+      color: #333;
+    }
+
+    /* ── Separator ── */
+    .sep {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 28px 0;
+    }
+
+    /* ── Highlight note ── */
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: #78350f;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+    .note-box strong { color: #451a03; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #9ca3af;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+
+    /* ── Live Announcement Block ── */
+    .live-announce {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 0 6px 6px 0;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+    .live-announce-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .live-announce-badge {
+      background: #16a34a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+    .live-announce-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #15803d;
+    }
+    .live-announce-sub {
+      font-size: 11px;
+      color: #6b7280;
+      margin-left: auto;
+      font-style: italic;
+    }
+    .live-announce-desc {
+      font-size: 12.5px;
+      color: #374151;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .announce-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .announce-flow-step {
+      background: #fff;
+      border: 1px solid #d1fae5;
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #374151;
+      line-height: 1.55;
+    }
+    .announce-flow-step .step-num {
+      font-weight: 700;
+      color: #16a34a;
+      margin-right: 4px;
+    }
+    .announce-flow-step .step-title {
+      font-weight: 600;
+      color: #1a1a1a;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .announce-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .announce-link-card {
+      background: #fff;
+      border: 1px solid #d1fae5;
+      border-radius: 5px;
+      padding: 12px 14px;
+    }
+    .announce-link-card .link-card-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #15803d;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .announce-link-card a {
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 7px;
+      word-break: break-all;
+    }
+    .announce-link-card a:hover { text-decoration: underline; }
+    .announce-cred {
+      font-size: 11px;
+      color: #374151;
+      line-height: 1.7;
+    }
+    .announce-cred code {
+      background: #f3f4f6;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-family: 'Consolas', monospace;
+      font-size: 10.5px;
+    }
+    .announce-cred em {
+      color: #6b7280;
+      font-style: italic;
+    }
+
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ── Page Header ── -->
+  <div class="page-header">
+    <div class="report-label">Execution Focus Report</div>
+    <h1>OneConnect Platform — Near-Term Execution</h1>
+    <p class="subtitle">
+      Fokus pada inisiatif yang sudah jelas target, flow, dan deliverable-nya.<br>
+      Mencakup <strong>Seamless Payment QRIS</strong> (Phase 1 live + Phase 2 in progress) dan
+      <strong>DDC SMS Banking OTP Phase 1</strong> via mekanisme LBN <em>(Low Balance Notification)</em> Pulsa.
+    </p>
+    <div class="meta-row">
+      <span class="meta-item"><strong>Date:</strong> 10 March 2026</span>
+      <span class="meta-item"><strong>PIC Product Owner:</strong> Aditya</span>
+      <span class="meta-item"><strong>PIC Operation:</strong> Singgih Octafianto</span>
+      <span class="meta-item"><strong>PIC Business:</strong> Nafis Faisal</span>
+      <span class="meta-item"><strong>PIC Project Manager:</strong> Aditira Jamhuri</span>
+      <span class="meta-item"><strong>PIC Project Manager Officer:</strong> Maya</span>
+      <span class="meta-item"><strong>PIC Backend:</strong> Aditira Jamhuri</span>
+      <span class="meta-item"><strong>PIC Frontend:</strong> Arinal Haq</span>
+      <span class="meta-item"><strong>PIC UI/UX:</strong> Mazaya</span>
+      
+      
+    </div>
+  </div>
+
+  <!-- ── Executive Summary ── -->
+  <div class="exec-summary">
+    Platform OneConnect sudah <strong>live di production</strong> dengan flow LBN <em>(Low Balance Notification)</em> Data dan LBN Pulsa berjalan end-to-end.
+    Saat ini fokus pada dua hal: <strong>(1)</strong> upgrade payment provider dari Midtrans ke <strong>Duwit SNAP QRIS</strong> dan
+    upgrade activation provider ke <strong>Cyrusku</strong> sebagai langkah menuju Horeka;
+    <strong>(2)</strong> formalisasi flow <strong>DDC SMS Banking OTP Phase 1</strong> — menggunakan mekanisme LBN Pulsa yang sudah live
+    untuk meng-cover customer yang gagal SMS banking akibat pulsa tidak cukup.
+  </div>
+
+  <!-- ── Live Announcement ── -->
+  <div class="live-announce">
+    <div class="live-announce-header">
+      <span class="live-announce-badge">📢 Live Announcement</span>
+      <span class="live-announce-title">Transaksi Pulsa Telkomsel — End-to-End Live!</span>
+      <span class="live-announce-sub">Diumumkan ke grup · 10 Mar 2026</span>
+    </div>
+    <div class="live-announce-desc">
+      Selain paket data, platform sudah mendukung <strong>top-up pulsa Simpati &amp; BY.U</strong> secara end-to-end.
+      Flow LBN Pulsa berjalan penuh: dari trigger SMS Telkomsel → pemilihan produk di halaman OneConnect →
+      pembayaran QRIS Midtrans → aktivasi Portal Pulsa → konfirmasi SMS ke customer.
+    </div>
+
+    <!-- 6-step transaction flow -->
+    <div class="announce-flow">
+      <div class="announce-flow-step">
+        <span class="step-title"><span class="step-num">1</span>LBN Trigger</span>
+        Telkomsel deteksi saldo pulsa rendah, kirim SMS dengan link unik ke customer.
+      </div>
+      <div class="announce-flow-step">
+        <span class="step-title"><span class="step-num">2</span>Customer Klik Link</span>
+        Diarahkan ke halaman OneConnect — MSISDN &amp; produk rekomendasi sudah auto-terisi.
+      </div>
+      <div class="announce-flow-step">
+        <span class="step-title"><span class="step-num">3</span>Pilih &amp; Bayar</span>
+        Customer pilih nominal pulsa, lanjut ke pembayaran via QRIS Midtrans.
+      </div>
+      <div class="announce-flow-step">
+        <span class="step-title"><span class="step-num">4</span>Payment Confirmed</span>
+        Midtrans kirim notifikasi ke OneConnect bahwa pembayaran berhasil.
+      </div>
+      <div class="announce-flow-step">
+        <span class="step-title"><span class="step-num">5</span>Aktivasi Otomatis</span>
+        OneConnect trigger pengisian pulsa via Portal Pulsa ke nomor customer.
+      </div>
+      <div class="announce-flow-step">
+        <span class="step-title"><span class="step-num">6</span>Selesai ✓</span>
+        Customer terima SMS konfirmasi pulsa masuk dari Telkomsel.
+      </div>
+    </div>
+
+    <!-- Access links -->
+    <div class="announce-links">
+      <div class="announce-link-card">
+        <div class="link-card-title">🖥️ Admin Dashboard</div>
+        <a href="https://one-connect.id/admin/login/" target="_blank">https://one-connect.id/admin/login/</a>
+        <div class="announce-cred">
+          <code>Admin</code>&nbsp;&nbsp;&nbsp;admin@oneconnect.id / Admin@OneConnect2026!<br>
+          <code>Super Admin</code>&nbsp;&nbsp;superadmin@oneconnect.id (password via dev)<br>
+          <em>Ada menu Link Generator untuk simulate SMS LBN &amp; test flow dari awal.</em>
+        </div>
+      </div>
+      <div class="announce-link-card">
+        <div class="link-card-title">📄 API Documentation (Scalar)</div>
+        <a href="https://oneconnect.bctech.id/docs/" target="_blank">https://oneconnect.bctech.id/docs/</a>
+        <div class="announce-cred">
+          <code>Username</code>&nbsp;&nbsp;oneconnect<br>
+          <code>Password</code>&nbsp;&nbsp;OC-Docs-2026!<br>
+          <em>Semua endpoint lengkap dengan contoh request/response.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Platform Overview ── -->
+  <div class="platform-overview">
+    <div class="platform-overview-label">Platform Structure — Scope of this Report</div>
+    <div class="module-grid">
+
+      <!-- MODULE 1 -->
+      <div class="module-card focus-card">
+        <div class="module-card-header">
+          <span><span class="module-num">M1</span><span class="module-card-title">Seamless Payment</span></span>
+          <span class="module-focus-badge">FOCUS</span>
+        </div>
+        <ul class="module-sub-list">
+          <li>
+            <span class="sub-dot sub-live"></span>
+            <span class="sub-label">Phase 1 — QRIS (Midtrans + Portal Pulsa)</span>
+            <span class="sub-status live">Live</span>
+          </li>
+          <li>
+            <span class="sub-dot sub-focus"></span>
+            <span class="sub-label">Phase 2 — QRIS (Duwit + Cyrusku) <span class="this-report-tag">Report ini</span></span>
+            <span class="sub-status focus">In Progress</span>
+          </li>
+          <li>
+            <span class="sub-dot sub-backlog"></span>
+            <span class="sub-label dim">Phase 3 — Auto-Purchase &amp; Renewal</span>
+            <span class="sub-status">Backlog</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- MODULE 2 -->
+      <div class="module-card focus-card">
+        <div class="module-card-header">
+          <span><span class="module-num">M2</span><span class="module-card-title">DDC — Data Deduction Convergence</span></span>
+          <span class="module-focus-badge">FOCUS</span>
+        </div>
+        <ul class="module-sub-list">
+          <li>
+            <span class="sub-dot sub-focus"></span>
+            <span class="sub-label">2a. SMS Banking OTP — Phase 1 (Revenue Recovery) <span class="this-report-tag">Report ini</span></span>
+            <span class="sub-status focus">Partial</span>
+          </li>
+          <li>
+            <span class="sub-dot sub-backlog"></span>
+            <span class="sub-label dim">2b. VAS — Value Added Services</span>
+            <span class="sub-status">Early Stage</span>
+          </li>
+          <li>
+            <span class="sub-dot sub-backlog"></span>
+            <span class="sub-label dim">2c. Loan B2C</span>
+            <span class="sub-status">Backlog</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- MODULE 3 -->
+      <div class="module-card">
+        <div class="module-card-header">
+          <span><span class="module-num">M3</span><span class="module-card-title">Loan B2B</span></span>
+          <span class="module-backlog-badge">Backlog</span>
+        </div>
+        <ul class="module-sub-list">
+          <li>
+            <span class="sub-dot sub-backlog"></span>
+            <span class="sub-label dim">Dealer ecosystem financing</span>
+            <span class="sub-status">Belum dimulai</span>
+          </li>
+          <li>
+            <span class="sub-dot sub-backlog"></span>
+            <span class="sub-label dim">PKS &amp; Regulatory</span>
+            <span class="sub-status">Belum dimulai</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Content Body ── -->
+  <div class="content-body">
+
+
+    <!-- ════════════════════════════════════════
+         INITIATIVE 1 — SEAMLESS PAYMENT QRIS
+    ════════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">💳</div>
+        <div class="section-header-text">
+          <h2>Initiative 1 — Seamless Payment QRIS</h2>
+          <div class="section-tagline">Fokus pada <strong>pembelian paket data &amp; pulsa</strong> Telkomsel — customer dijangkau langsung via <strong>SMS LBN</strong> (Low Balance Notification) ketika saldo menipis, tanpa perlu buka app apapun.</div>
+          <p>Module 1 · Phase 1 (Live) → Phase 2 (In Progress) · Target production Phase 2: 27 March 2026</p>
+        </div>
+      </div>
+
+      <!-- Progress bars -->
+      <div class="two-col" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-title">Progress Overview</div>
+          <div class="progress-row">
+            <span class="progress-label">Phase 1 — Technical</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:95%;background:#16a34a;"></div></div>
+            <span class="progress-pct">95%</span>
+          </div>
+          <div class="progress-row">
+            <span class="progress-label">Phase 1 — Non-Tech</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:70%;background:#ca8a04;"></div></div>
+            <span class="progress-pct">70%</span>
+          </div>
+          <div class="progress-row">
+            <span class="progress-label">Phase 2 — Technical</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:25%;background:#2563eb;"></div></div>
+            <span class="progress-pct">25%</span>
+          </div>
+          <div class="progress-row">
+            <span class="progress-label">Phase 2 — Non-Tech</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:50%;background:#ca8a04;"></div></div>
+            <span class="progress-pct">50%</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Provider Roadmap</div>
+          <div style="font-size:12px;color:#444;line-height:1.9;padding:2px 0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="chip chip-live"><span class="chip-dot"></span>ACTIVE</span>
+              <span><strong>Payment:</strong> Midtrans QRIS Snap</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="chip chip-live"><span class="chip-dot"></span>ACTIVE</span>
+              <span><strong>Activation:</strong> Portal Pulsa (Data + Pulsa)</span>
+            </div>
+            <div style="border-top:1px dashed #e5e7eb;margin:8px 0;"></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="chip chip-active"><span class="chip-dot"></span>SANDBOX DONE</span>
+              <span><strong>Payment:</strong> Duwit SNAP QRIS — staging integrated, prod pending</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="chip chip-blocked"><span class="chip-dot"></span>BLOCKED</span>
+              <span><strong>Activation:</strong> Cyrusku — IP whitelist pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flow Diagram -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">End-to-End Transaction Flow (Phase 2 Target)</div>
+        <div class="flow-wrap">
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">01</div>
+            <div class="flow-step-title">LBN Trigger</div>
+            <div class="flow-step-sub">Telkomsel deteksi low balance → kirim SMS + link unik ke customer</div>
+            <div class="flow-step-status"><span class="chip chip-live" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Live</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">02</div>
+            <div class="flow-step-title">Pilih Produk</div>
+            <div class="flow-step-sub">MSISDN &amp; produk auto-terisi. Customer pilih nominal paket / pulsa</div>
+            <div class="flow-step-status"><span class="chip chip-live" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Live</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">03</div>
+            <div class="flow-step-title">Bayar via QRIS</div>
+            <div class="flow-step-sub">GoPay · OVO · DANA · ShopeePay via <strong>Duwit SNAP API</strong></div>
+            <div class="flow-step-status"><span class="chip chip-live" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Sandbox Done</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">04</div>
+            <div class="flow-step-title">Payment Confirmed</div>
+            <div class="flow-step-sub">Duwit kirim webhook finish-notify → status PAYMENT_SUCCESS</div>
+            <div class="flow-step-status"><span class="chip chip-live" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Sandbox Done</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step blocked-step">
+            <div class="flow-step-num">05</div>
+            <div class="flow-step-title">Aktivasi via Cyrusku</div>
+            <div class="flow-step-sub">Pulsa / data masuk ke nomor customer (Simpati / BY.U)</div>
+            <div class="flow-step-status"><span class="chip chip-blocked" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>IP Whitelist</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step">
+            <div class="flow-step-num">06</div>
+            <div class="flow-step-title">Selesai ✓</div>
+            <div class="flow-step-sub">Customer terima konfirmasi produk aktif</div>
+            <div class="flow-step-status"><span class="chip chip-pending" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Pending</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Phase 1 vs Phase 2 -->
+      <div class="two-col" style="margin-bottom:16px;">
+        <div class="phase-box">
+          <div class="phase-box-header green">Phase 1 — Currently Live ✓</div>
+          <div class="phase-box-body">
+            <ul>
+              <li>Payment via <strong>Midtrans QRIS Snap</strong></li>
+              <li>Activation via <strong>Portal Pulsa</strong></li>
+              <li>Produk: Paket Data Flash · Bulk · Pulsa Simpati · BY.U</li>
+              <li>Entry point: LBN Data + LBN Pulsa (flag=4)</li>
+              <li>Admin Dashboard + Analytics live</li>
+            </ul>
+            <div style="margin-top:10px;">
+              <span class="chip chip-live"><span class="chip-dot"></span>Production — Stabil</span>
+            </div>
+          </div>
+        </div>
+        <div class="phase-box">
+          <div class="phase-box-header blue">Phase 2 — Target: 27 March 2026</div>
+          <div class="phase-box-body">
+            <ul>
+              <li>Payment via <strong>Duwit SNAP QRIS</strong> (GoPay, OVO, DANA, dll)</li>
+              <li>Activation via <strong>Cyrusku</strong> (interim menuju Horeka)</li>
+              <li>Produk pulsa: S5, S10, S25, S50, S100 + BY.U</li>
+              <li>Produk data: Flash &amp; Bulk (product codes pending Ananda Raja)</li>
+              <li>SSE real-time status update ke FE</li>
+            </ul>
+            <div style="margin-top:10px;">
+              <span class="chip chip-active"><span class="chip-dot"></span>Staging Integration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestones -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">Key Milestones — Phase 2</div>
+        <ul class="milestone-list">
+          <li>
+            <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="ms-label"><strong>Duwit Sandbox Credentials &amp; Implementasi</strong> — sandbox integrated, webhook configured &amp; tested</div>
+              <div class="ms-date">2 Mar 2026 (credentials) · Implementasi staging done</div>
+            </div>
+          </li>
+          <li>
+            <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="ms-label"><strong>Cyrusku Account &amp; Credentials</strong> — pulsa product codes (S5, S10) confirmed</div>
+              <div class="ms-date">4–5 Mar 2026</div>
+            </div>
+          </li>
+          <li>
+            <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="ms-label"><strong>Duwit SNAP API Integration — Staging</strong> — selesai, signature algo verified, webhook finish-notify working</div>
+              <div class="ms-date">Done · Production deploy menunggu ASPI account</div>
+            </div>
+          </li>
+          <li>
+            <div class="ms-icon ms-blocked"><svg viewBox="0 0 12 12" fill="none"><line x1="3" y1="3" x2="9" y2="9" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="3" x2="3" y2="9" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <div>
+              <div class="ms-label"><strong>Cyrusku Activation — staging</strong> — IP staging (180.252.156.194) belum di-whitelist → activation gagal dengan error "Invalid IP"</div>
+              <div class="ms-date">Blocker — pending MCash / Cyrusku</div>
+            </div>
+          </li>
+          <li>
+            <div class="ms-icon ms-pending"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="#ca8a04" stroke-width="1.5" fill="none"/><line x1="6" y1="4" x2="6" y2="6" stroke="#ca8a04" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="8" r="0.6" fill="#ca8a04"/></svg></div>
+            <div>
+              <div class="ms-label"><strong>Cyrusku Data Product Codes</strong> — Flash &amp; Bulk pending konfirmasi dari Ananda Raja</div>
+              <div class="ms-date">Target: 20 Mar 2026</div>
+            </div>
+          </li>
+          <li>
+            <div class="ms-icon ms-pending"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="#ca8a04" stroke-width="1.5" fill="none"/></svg></div>
+            <div>
+              <div class="ms-label"><strong>ASPI Account</strong> — prerequisite wajib sebelum Duwit bisa production</div>
+              <div class="ms-date">Target: 15 Mar 2026 · PIC: Joel</div>
+            </div>
+          </li>
+          <li>
+            <div class="ms-icon ms-pending"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="#ca8a04" stroke-width="1.5" fill="none"/></svg></div>
+            <div>
+              <div class="ms-label"><strong>Production Deploy — Duwit + Cyrusku</strong></div>
+              <div class="ms-date">Target: 6 Apr 2026</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="sep">
+
+    <!-- ════════════════════════════════════════
+         INITIATIVE 2 — DDC SMS BANKING OTP
+    ════════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">📱</div>
+        <div class="section-header-text">
+          <h2>Initiative 2 — DDC SMS Banking OTP · Phase 1</h2>
+          <div class="section-tagline">Filosofi DDC: <strong>kuota data sebagai alat bayar</strong> untuk layanan digital — Phase 1 fokus pada use case paling nyata: ketika customer <strong>gagal SMS Banking karena pulsa habis</strong>, OneConnect menjadi jembatan top-up pulsa daruratnya.</div>
+          <p>Module 2a · Revenue Recovery Approach — Memanfaatkan infrastruktur Module 1 yang sudah live</p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>Konsep Kunci:</strong> Daripada menunggu full DDC integration yang kompleks (butuh PKS IT/Produk, akses sistem Telkomsel, dsb),
+        DDC SMS Banking OTP Phase 1 menggunakan <strong>mekanisme yang persis sama dengan LBN Pulsa</strong> —
+        hanya entry point-nya berbeda: bukan low balance notification biasa, tetapi notifikasi yang dikirim
+        ketika <strong>transaksi SMS Banking customer gagal akibat pulsa tidak cukup</strong>.
+      </div>
+
+      <!-- Progress -->
+      <div class="two-col" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-title">Progress Overview</div>
+          <div class="progress-row">
+            <span class="progress-label">Technical</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:40%;background:#7c3aed;"></div></div>
+            <span class="progress-pct">40%</span>
+          </div>
+          <div class="progress-row">
+            <span class="progress-label">Non-Technical</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%;background:#ca8a04;"></div></div>
+            <span class="progress-pct">65%</span>
+          </div>
+          <div style="margin-top:12px;font-size:12px;color:#6b7280;line-height:1.6;">
+            <span class="chip chip-live"><span class="chip-dot"></span>Phase 1 Flow Live</span>&nbsp;
+            <span class="chip chip-active"><span class="chip-dot"></span>BR Under Review</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Perbandingan: LBN Data vs SMS Banking OTP Phase 1</div>
+          <table style="width:100%;font-size:12px;border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:5px 8px;font-size:10.5px;color:#9ca3af;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;border-bottom:1px solid #f3f4f6;"></th>
+                <th style="text-align:center;padding:5px 8px;font-size:10.5px;color:#16a34a;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;border-bottom:1px solid #f3f4f6;">LBN Data</th>
+                <th style="text-align:center;padding:5px 8px;font-size:10.5px;color:#7c3aed;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;border-bottom:1px solid #f3f4f6;">SMS Banking OTP P1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:5px 8px;color:#555;border-bottom:1px solid #f9fafb;">Trigger Event</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;">Low data quota</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;font-weight:600;color:#7c3aed;">SMS banking gagal (pulsa habis)</td>
+              </tr>
+              <tr>
+                <td style="padding:5px 8px;color:#555;border-bottom:1px solid #f9fafb;">SMS LBN Flag</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;">flag=1 / LOW_DATA</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;font-weight:600;color:#7c3aed;">flag=4 / LOW_CREDIT</td>
+              </tr>
+              <tr>
+                <td style="padding:5px 8px;color:#555;border-bottom:1px solid #f9fafb;">Produk Ditawarkan</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;">Paket Data</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;font-weight:600;color:#7c3aed;">Pulsa darurat Rp 5K–10K</td>
+              </tr>
+              <tr>
+                <td style="padding:5px 8px;color:#555;border-bottom:1px solid #f9fafb;">Payment</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;">QRIS</td>
+                <td style="padding:5px 8px;text-align:center;border-bottom:1px solid #f9fafb;">QRIS (sama)</td>
+              </tr>
+              <tr>
+                <td style="padding:5px 8px;color:#555;">Activation</td>
+                <td style="padding:5px 8px;text-align:center;">Portal Pulsa → Cyrusku</td>
+                <td style="padding:5px 8px;text-align:center;font-weight:600;color:#7c3aed;">Portal Pulsa → Cyrusku (sama)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Flow -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">Flow DDC SMS Banking OTP Phase 1 — Revenue Recovery</div>
+        <div class="flow-wrap">
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">01</div>
+            <div class="flow-step-title">SMS Banking Gagal</div>
+            <div class="flow-step-sub">Customer coba SMS banking, gagal karena pulsa tidak cukup untuk biaya SMS</div>
+            <div class="flow-step-status"><span class="chip chip-pending" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Telkomsel side</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">02</div>
+            <div class="flow-step-title">SMS LBN Dikirim</div>
+            <div class="flow-step-sub">Telkomsel kirim SMS notifikasi + link OneConnect (flag=4 / LOW_CREDIT_DETECTED)</div>
+            <div class="flow-step-status"><span class="chip chip-live" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Live</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">03</div>
+            <div class="flow-step-title">Beli Pulsa Darurat</div>
+            <div class="flow-step-sub">Customer klik link → pilih Rp 5.000 atau Rp 10.000 → bayar QRIS</div>
+            <div class="flow-step-status"><span class="chip chip-live" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Live</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step active-step">
+            <div class="flow-step-num">04</div>
+            <div class="flow-step-title">Pulsa Masuk</div>
+            <div class="flow-step-sub">Aktivasi otomatis via Cyrusku → pulsa masuk ke nomor customer</div>
+            <div class="flow-step-status"><span class="chip chip-blocked" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>IP Whitelist</span></div>
+          </div>
+
+          <div class="flow-arrow">›</div>
+
+          <div class="flow-step done-step">
+            <div class="flow-step-num">05</div>
+            <div class="flow-step-title">SMS Banking Retry</div>
+            <div class="flow-step-sub">Customer bisa langsung coba ulang transaksi SMS banking-nya</div>
+            <div class="flow-step-status"><span class="chip chip-pending" style="font-size:10px;padding:2px 7px;"><span class="chip-dot"></span>Pending activation</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Non-Tech Milestones -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Non-Technical Milestones</div>
+          <ul class="milestone-list">
+            <li>
+              <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>Product Brief &amp; User Journey</strong> — agreed dengan Telkomsel</div>
+                <div class="ms-date">Feb 2026</div>
+              </div>
+            </li>
+            <li>
+              <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>ND 013 — Legal Opinion &amp; Regulatory</strong> — signed, 8 halaman</div>
+                <div class="ms-date">4 Mar 2026</div>
+              </div>
+            </li>
+            <li>
+              <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>Revenue Recovery Initiative 1.0</strong> — submitted, Telkomsel agree</div>
+                <div class="ms-date">5 Mar 2026</div>
+              </div>
+            </li>
+            <li>
+              <div class="ms-icon ms-active"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="3" fill="#2563eb"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>Business Req — DDC SMS OTP</strong> — under submission ke Telkomsel</div>
+                <div class="ms-date">Target: 15 Apr 2026 · PIC: Nafis / Fahreza</div>
+              </div>
+            </li>
+            <li>
+              <div class="ms-icon ms-pending"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="#ca8a04" stroke-width="1.5" fill="none"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>Approval BR Low Balance</strong> — pending Radius P. Siagian</div>
+                <div class="ms-date">Sudah lama tidak ada update · PIC: Nafis</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Technical Status</div>
+          <ul class="milestone-list">
+            <li>
+              <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>LBN Pulsa Flow (flag=4)</strong> — live production, stabil</div>
+                <div class="ms-date">6 Mar 2026</div>
+              </div>
+            </li>
+            <li>
+              <div class="ms-icon ms-done"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>Frontend Pulsa Purchase Flow</strong> — LBN entry, QRIS payment, SSE status live</div>
+                <div class="ms-date">6 Mar 2026</div>
+              </div>
+            </li>
+            <li>
+              <div class="ms-icon ms-blocked"><svg viewBox="0 0 12 12" fill="none"><line x1="3" y1="3" x2="9" y2="9" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="3" x2="3" y2="9" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>Activation via Cyrusku</strong> — sama dengan Initiative 1, tergantung IP whitelist</div>
+                <div class="ms-date">Blocker: IP 180.252.156.194 belum di-whitelist</div>
+              </div>
+            </li>
+            <li>
+              <div class="ms-icon ms-pending"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="#ca8a04" stroke-width="1.5" fill="none"/></svg></div>
+              <div>
+                <div class="ms-label"><strong>Full DDC Integration</strong> — real-time OTP intercept dari sistem Telkomsel</div>
+                <div class="ms-date">Long-term · Pending PKS IT/Produk · Bukan scope Phase 1</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="sep">
+
+    <!-- ════════════════════════════════════════
+         CRITICAL BLOCKERS
+    ════════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🚧</div>
+        <div class="section-header-text">
+          <h2>Critical Blockers — Perlu Diselesaikan Segera</h2>
+          <p>Blockers yang menghambat kedua initiative di atas sekaligus</p>
+        </div>
+      </div>
+
+      <div class="blocker-card">
+        <div class="blocker-header">
+          <span class="blocker-title">B-1 · Cyrusku IP Whitelist — staging &amp; production</span>
+          <span class="blocker-pic">Aditira / MCash</span>
+        </div>
+        <div class="blocker-desc">
+          IP server staging <strong>180.252.156.194</strong> belum di-whitelist oleh Cyrusku.
+          Semua request activation ke Cyrusku ditolak dengan error <code style="background:#fee2e2;padding:1px 5px;border-radius:3px;font-size:11px;">Invalid IP: 180.252.156.194</code>.
+          Ini memblokir <em>kedua</em> initiative — baik Seamless Payment QRIS Phase 2 maupun DDC SMS Banking OTP Phase 1.
+          Perlu segera dikirim request whitelist ke tim MCash / Cyrusku untuk IP staging dan IP production.
+        </div>
+      </div>
+
+      <div class="blocker-card">
+        <div class="blocker-header">
+          <span class="blocker-title">B-2 · ASPI Account — prerequisite Duwit production</span>
+          <span class="blocker-pic">Joel</span>
+        </div>
+        <div class="blocker-desc">
+          ASPI (Asosiasi Sistem Pembayaran Indonesia) account wajib dimiliki sebelum Duwit dapat diaktifkan di
+          environment production. Tanpa ini, flow Duwit SNAP QRIS tidak bisa go-live meskipun integrasi teknis sudah selesai.
+          Target penyelesaian: <strong>15 Mar 2026</strong>.
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="sep">
+
+    <!-- ════════════════════════════════════════
+         NEAR-TERM ACTION ITEMS
+    ════════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">📋</div>
+        <div class="section-header-text">
+          <h2>Near-Term Action Items</h2>
+          <p>Hanya item yang relevan untuk kedua initiative di atas — target selesai dalam 4 minggu ke depan</p>
+        </div>
+      </div>
+
+      <table class="action-table">
+        <thead>
+          <tr>
+            <th style="width:5%">#</th>
+            <th style="width:30%">Action Item</th>
+            <th style="width:13%">PIC</th>
+            <th style="width:9%">Priority</th>
+            <th style="width:13%">Target</th>
+            <th style="width:30%">Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="action-id">A-1</td>
+            <td><strong>Cyrusku IP Whitelist</strong> — staging + production</td>
+            <td class="action-pic">Aditira / MCash</td>
+            <td><span class="prio-badge prio-high">High</span></td>
+            <td style="font-size:12px;color:#374151;">ASAP</td>
+            <td class="action-note">Blocker utama. Kirim request whitelist untuk IP 180.252.156.194 (staging) dan IP production ke Cyrusku / MCash</td>
+          </tr>
+          <tr>
+            <td class="action-id">A-2</td>
+            <td><strong>ASPI Account</strong> — daftar &amp; proses approval</td>
+            <td class="action-pic">Joel</td>
+            <td><span class="prio-badge prio-high">High</span></td>
+            <td style="font-size:12px;color:#374151;">15 Mar 2026</td>
+            <td class="action-note">Prerequisite wajib Duwit production. Mulai proses sekarang karena bisa butuh waktu approval</td>
+          </tr>
+          <tr>
+            <td class="action-id">A-3</td>
+            <td><strong>Duwit Production Credentials</strong> — sandbox ✓ done, production pending</td>
+            <td class="action-pic">Joel / Duwit</td>
+            <td><span class="prio-badge prio-medium">Medium</span></td>
+            <td style="font-size:12px;color:#374151;">Sebelum go-live</td>
+            <td class="action-note">Sandbox credentials sudah diterima &amp; sudah diimplementasikan di staging. Yang masih perlu: request <strong>production credentials</strong> dari Duwit (setelah ASPI account ready)</td>
+          </tr>
+          <tr>
+            <td class="action-id">A-4</td>
+            <td><strong>Cyrusku Data product codes</strong> (Flash &amp; Bulk)</td>
+            <td class="action-pic">Aditira / Ananda Raja</td>
+            <td><span class="prio-badge prio-medium">Medium</span></td>
+            <td style="font-size:12px;color:#374151;">20 Mar 2026</td>
+            <td class="action-note">Pulsa codes sudah confirmed. Follow up ke Ananda Raja untuk kode produk data (Flash &amp; Bulk)</td>
+          </tr>
+          <tr>
+            <td class="action-id">A-5</td>
+            <td><strong>Follow up approval BR Low Balance</strong></td>
+            <td class="action-pic">Nafis</td>
+            <td><span class="prio-badge prio-medium">Medium</span></td>
+            <td style="font-size:12px;color:#374151;">1 Apr 2026</td>
+            <td class="action-note">Sudah lama pending approval Radius P. Siagian. Escalate jika tidak ada update dalam 1 minggu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Footer ── -->
+    <div class="footer">
+      <span>OneConnect Platform · Braincode Technology · Confidential</span>
+      <span>Generated: 10 March 2026 · Scope: M1 Phase 1–2 + M2a Phase 1</span>
+    </div>
+
+  </div><!-- end content-body -->
+
+</div><!-- end page-wrapper -->
+</body>
+</html>
